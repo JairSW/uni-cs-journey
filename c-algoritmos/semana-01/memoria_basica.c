@@ -14,6 +14,10 @@ int main(void){
     printf("Despues: x= %d, y= %d\n",x,y);
 
     int *arr= calloc(5,sizeof(int));
+    if (arr==NULL){
+        fprintf(stderr, "Error: no se pudo asignar memoria\n");
+        return 1;
+    }
     for (int i=1;i<6;i++){
         arr[i-1]=10*i;
     }
@@ -22,5 +26,6 @@ int main(void){
     
     }
     free(arr);
+    arr=NULL;
     return 0;
 }
